@@ -1,0 +1,20 @@
+package tp14.lambda;
+
+import java.util.function.*;
+
+public class InterfacesFonctionnelles {
+    public static void main(String[] args) {
+        Predicate<String> estVide = s -> s.isEmpty();
+        System.out.println("Chaîne vide : " + estVide.test(""));
+        System.out.println("Chaîne vide : " + estVide.test("Bonjour"));
+
+        Consumer<String> afficheur = s -> System.out.println("Affichage : " + s);
+        afficheur.accept("Hello Lambda");
+
+        Function<String, Integer> longueur = s -> s.length();
+        System.out.println("Longueur : " + longueur.apply("Bonjour"));
+
+        Supplier<Double> nombreAleatoire = () -> Math.random();
+        System.out.println("Nombre aléatoire : " + nombreAleatoire.get());
+    }
+}
